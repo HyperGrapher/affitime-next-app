@@ -6,6 +6,11 @@ description: >-
 runs:
   using: composite
   steps:
+    - name: Lockfile is installable with npm ci
+      shell: bash
+      # `npm install`/`npm update` can write a lockfile that `npm ci` (CI, Vercel) rejects; catch it before it reaches main.
+      run: npm ci --dry-run --ignore-scripts
+
     - name: Type check
       shell: bash
       run: npm run typecheck
