@@ -123,6 +123,7 @@ jobs:
           node scripts/deps/apply.mjs "$PACKAGES"
           if [ "$KIND" = "lockfile" ]; then
             npm update
+            npm install  # a second pass: npm update alone can leave a lockfile that npm ci rejects
           else
             npm install
           fi
@@ -225,7 +226,7 @@ jobs:
         run: |
           node scripts/deps/apply.mjs "$PACKAGES"
           npm install
-          if [ "$LOCKFILE" = "true" ]; then npm update; fi
+          if [ "$LOCKFILE" = "true" ]; then npm update && npm install; fi
 
       - name: Test the combination
         id: full
@@ -244,7 +245,7 @@ jobs:
           git checkout -- package.json package-lock.json
           node scripts/deps/apply.mjs "$PACKAGES"
           npm install
-          if [ "$LOCKFILE" = "true" ]; then npm update; fi
+          if [ "$LOCKFILE" = "true" ]; then npm update && npm install; fi
 
       - name: Fallback – test minor/patch updates only
         id: fallback
