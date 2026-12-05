@@ -7,7 +7,7 @@
     "react-types": ["@types/react", "@types/react-dom"],
     "tailwind": ["tailwindcss", "@tailwindcss/postcss"],
     "prisma": ["prisma", "@prisma/*"],
-    "trpc": ["@trpc/*", "@tanstack/react-query"],
+    "trpc": ["@trpc/*"],
     "vitest": ["vitest", "@vitejs/plugin-react"],
     "playwright": ["@playwright/test"]
   },

@@ -103,6 +103,11 @@ for (const [key, members] of units) {
       continue
     }
     const version = lowest(targets)
+    // Members on different major lines cannot share one version: a misconfigured group, never apply it.
+    if (isGroup && new Set(members.map((m) => major(direct[m].version))).size > 1) {
+      console.log(`skip ${label}: members are on different major versions, fix the lockstep group in config.json`)
+      continue
+    }
     if (intermediate && major(version) === major(lowest(members.map((m) => target(m, 'major'))))) continue // same as the newest major
     const packages = Object.fromEntries(members.map((m) => [m, spec(m, version)]))
     const from = Object.fromEntries(members.map((m) => [m, spec(m, direct[m].version)]))
